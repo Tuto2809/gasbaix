@@ -82,7 +82,7 @@ h1,h2,.d{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:
 #teclas{font-size:14px;opacity:.95}
 #online{position:absolute;inset:0;z-index:4;display:grid;place-items:safe center;overflow:auto;background:rgba(10,51,80,.72);padding:calc(8px + var(--st)) calc(8px + var(--sr)) calc(8px + var(--sb)) calc(8px + var(--sl));touch-action:pan-y}#online[hidden]{display:none}
 #online>div{background:var(--cal);color:var(--tinta);border-radius:18px;padding:clamp(12px,3vh,24px) clamp(16px,3vw,28px);width:min(420px,100%);box-shadow:0 7px 0 rgba(8,30,46,.6)}#oini,#osala{display:grid;gap:10px}#oini[hidden],#osala[hidden]{display:none}
-#online h2{font-size:26px;margin:0}#online h2 b{letter-spacing:.12em;color:#b8321a}#online label{display:grid;gap:4px;font-size:15px}#online input{font:600 18px Inter,system-ui,sans-serif;height:46px;padding:0 12px;border:2px solid #9fb4c2;border-radius:10px;background:#fff;color:var(--tinta);width:100%;user-select:text;-webkit-user-select:text}#ocod{letter-spacing:.2em;text-transform:uppercase}
+#online h2{font-size:26px;margin:0}#online h2 b{letter-spacing:.12em;color:#b8321a}#online label{display:grid;gap:4px;font-size:15px}#online input{font:inherit;font-size:18px;height:46px;padding:0 12px;border:2px solid #9fb4c2;border-radius:10px;background:#fff;color:var(--tinta);width:100%;user-select:text;-webkit-user-select:text}#ocod{letter-spacing:.2em;text-transform:uppercase}
 #online button{min-height:48px;border-radius:12px;background:#d9e4ea;color:var(--tinta);font-size:18px}#online button.r{background:var(--teja);color:#fff}#online button:disabled{opacity:.6}#oatras{width:100%;margin-top:10px;background:none!important;font-size:16px!important}#online p{margin:0;font-size:15px}#online p:empty{display:none}#oenl{word-break:break-all;user-select:text;-webkit-user-select:text}
 #ojug{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}#ojug li{display:flex;gap:8px;align-items:center;min-width:0}#ojug i{flex:none;width:1.1em;height:1.1em;border-radius:5px;background:var(--c)}#ojug span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ponl{background:var(--cal);color:var(--tinta);font-size:19px;border-radius:14px;padding:10px 20px}
@@ -576,7 +576,7 @@ function bucle(ahora) {
     atender();
     if (msgT > 0 && (msgT -= dt) <= 0) $('aviso').textContent = '';
     if (g.fase === 'fin' && !panel && (finT += dt) > esperaFin()) mostrarFin();
-    if (sala?.anfitrion && panel && g.campeon === null) { autoT += dt; $('otra').textContent = `Siguiente ronda (${Math.max(0, Math.ceil(9 - autoT))})`; if (autoT > 9) { siguiente(); return; } }
+    if (sala?.anfitrion && panel && g.campeon === null) { autoT += dt; $('otra').textContent = `${$('otra').textContent.replace(/ \(.*/, '')} (${Math.max(0, Math.ceil(9 - autoT))})`; if (autoT > 9) { siguiente(); return; } }
     interfaz();
   }
   rastro(p, dt); medirRitmo(crudo); dibujar(p, acum / M.DT, ahora / 1000, dt);
