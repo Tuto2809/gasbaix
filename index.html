@@ -672,7 +672,7 @@ function empezarOnline() { // anfitrión
 }
 const fotoRed = () => { const ks = Array(g.coches.length).fill(-1); for (const j of sala.jug.values()) if (!j.yo && j.n !== undefined) ks[j.slot] = j.n + Math.min(20, j.desde); return { n: ++sec, p: sala.config.id, i: intro ? intro.p.id : '', a: ks, ...M.foto(g), ev: evs.slice(-14) }; };
 function mandosAjenos() { // anfitrión, en cada paso
-  const h = performance.now(); for (const j of sala.jug.values()) { const c = g.coches[j.slot]; if (j.yo || !c) continue; const vivo = j.tm && h - j.tm < 4000; if (c.bot === vivo) c.bot = !vivo; if (!vivo || !j.m) continue; j.desde++; c.ctrl.gas = j.m.gas; c.ctrl.freno = j.m.freno; c.ctrl.giro = j.m.giro; if (j.accion) { c.ctrl.accion = g.fase === 'carrera'; j.accion = false; } }
+  const h = performance.now(); for (const j of sala.jug.values()) { const c = g.coches[j.slot]; if (j.yo || !c) continue; const vivo = !!j.tm && h - j.tm < 4000; if (c.bot === vivo) c.bot = !vivo; if (!vivo || !j.m) continue; j.desde++; c.ctrl.gas = j.m.gas; c.ctrl.freno = j.m.freno; c.ctrl.giro = j.m.giro; if (j.accion) { c.ctrl.accion = g.fase === 'carrera'; j.accion = false; } }
 }
 function recibirEstado() { // invitado: se coloca donde dice el anfitrión y rehace los pasos que aún no le han llegado
   const e = pendiente; pendiente = null; if (!e || !cfg || e.p !== cfg.id) { if (e && performance.now() - tPide > 1000) { tPide = performance.now(); sala.saludar(1); } return; }
