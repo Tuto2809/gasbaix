@@ -10,6 +10,10 @@
 :root{color-scheme:light;--mar:#0d5c8c;--noche:#0a3350;--cal:#fff8ea;--sol:#ffc42e;--teja:#d9482b;--tinta:#12283a;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
+#juego{position:fixed;left:0;top:0;width:100%;height:100%;overflow:hidden;container:juego/size}
+/* Móvil en vertical: todo el juego se dibuja girado un cuarto de vuelta, y los márgenes de la muesca giran con él */
+.girado #juego{width:var(--gw);height:var(--gh);transform-origin:0 0;transform:translateX(var(--gh)) rotate(90deg);--sl:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-left,0px)}
+.girado #menu,.girado #online{touch-action:pan-x pan-y}
 body{margin:0;background:var(--noche);color:var(--cal);font:700 16px/1.35 Nunito,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -30,7 +34,7 @@ h1,h2,.d{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:
 .ficha b{font-family:"Lilita One";font-weight:400;font-variant-numeric:tabular-nums}
 .ficha.no{opacity:.45}.ficha.yo{outline:3px solid var(--sol)}
 #ronda{position:absolute;top:calc(var(--st) + 8px);right:calc(var(--sr) + 12px);display:flex;gap:8px;align-items:center;font-size:clamp(12px,3.4cqh,19px);text-shadow:0 2px 0 rgba(10,40,60,.6)}
-@media (max-width:760px),(max-height:430px){#rtxt{display:none}}
+@container juego (max-width:760px) or (max-height:430px){#rtxt{display:none}}
 #ronda button{display:grid;place-items:center;background:var(--cal);color:var(--tinta);border-radius:9px;min-width:36px;height:36px;padding:0 9px;font-size:13px}
 #poder{position:absolute;right:2cqw;bottom:3cqh;width:15cqh;height:15cqh;min-width:54px;min-height:54px;background:rgba(10,51,80,.72);border:3px solid var(--cal);border-radius:14px;padding:6px;pointer-events:none}
 #poder.lleno{background:var(--sol)}
@@ -43,6 +47,7 @@ h1,h2,.d{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:
 #tu{position:absolute;left:0;top:0;pointer-events:none;font-size:clamp(12px,3.4cqh,19px);background:var(--sol);color:var(--tinta);border-radius:6px;padding:1px 7px}
 #saltar{position:absolute;left:50%;bottom:4cqh;transform:translateX(-50%);background:var(--sol);color:var(--tinta);border-radius:12px;padding:10px 20px;min-height:44px;box-shadow:0 4px 0 #b57e00}
 </style>
+<div id="juego">
 <main id="marco">
   <div id="zona" hidden><div id="alerta"></div></div>
   <div id="hud" hidden>
@@ -62,13 +67,13 @@ h1,h2,.d{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:
 #menu>div{width:min(1180px,100%);display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .izq{display:grid;gap:14px;align-content:start}.der{display:grid;gap:12px;align-content:start;justify-items:stretch}
 #ruta{background:rgba(10,51,80,.82);border-radius:16px;padding:12px 14px;display:grid;gap:6px}
-#ruta h2{font-size:clamp(18px,3vw,26px)}#ruta svg{display:block;width:100%;height:auto}#ruta .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-#ruta .mapa{max-height:34vh}#ruta small{font-size:13px}#ruta .luz{fill:var(--sol)}
+#ruta h2{font-size:clamp(18px,3cqw,26px)}#ruta svg{display:block;width:100%;height:auto}#ruta .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#ruta .mapa{max-height:34cqh}#ruta small{font-size:13px}#ruta .luz{fill:var(--sol)}
 #ruta b{display:block;font-family:"Lilita One";font-weight:400;color:var(--sol);font-size:18px}
-@media (min-width:700px){#menu>div{width:100%;max-width:1500px;grid-template-columns:minmax(0,420px) minmax(230px,320px);justify-content:space-between;gap:20px}.der{position:sticky;top:0}}
-@media (max-width:699px){.izq,.der{display:contents}#menu>div{gap:10px}#ruta{order:1}.op{order:2}#jugar{order:3}#ponl{order:3}#teclas,#nota{order:4}.izq>p:first-of-type,#ruta .alt{display:none}#ruta .mapa{max-height:20vh}#menu h1{font-size:clamp(26px,8.8vw,36px)}.op{gap:6px}.op button{height:42px;padding:0 11px}.op span{width:4.4em}#menu{background:linear-gradient(180deg,rgba(10,51,80,.25),rgba(10,51,80,.9) 55%)}}
-@media (max-height:430px){#menu>div{align-self:start}#menu{background:linear-gradient(100deg,rgba(10,51,80,.93) 0 40%,rgba(10,51,80,.1) 64%)!important}#menu h1{font-size:30px!important}.op{gap:6px!important}.izq{gap:8px}.op button{height:38px!important}#teclas{display:none}.izq>p:first-of-type{display:none}#ruta .alt{display:none}#ruta .mapa{max-height:38vh}#ruta{padding:8px 12px}#jugar{padding:8px 20px!important}}
-#menu h1{font-size:clamp(30px,3.3vw,41px);white-space:nowrap;color:var(--sol);text-shadow:0 4px 0 #6d2412}
+@container juego (min-width:560px){#menu>div{width:100%;max-width:1500px;grid-template-columns:minmax(0,420px) minmax(230px,320px);justify-content:space-between;gap:20px}.der{position:sticky;top:0}}
+@container juego (max-width:559px){.izq,.der{display:contents}#menu>div{gap:10px}#ruta{order:1}.op{order:2}#jugar{order:3}#ponl{order:3}#teclas,#nota{order:4}.izq>p:first-of-type,#ruta .alt{display:none}#ruta .mapa{max-height:20cqh}#menu h1{font-size:clamp(26px,8.8cqw,36px)}.op{gap:6px}.op button{height:42px;padding:0 11px}.op span{width:4.4em}#menu{background:linear-gradient(180deg,rgba(10,51,80,.25),rgba(10,51,80,.9) 55%)}}
+@container juego (max-height:430px){#menu>div{align-self:start}#menu{background:linear-gradient(100deg,rgba(10,51,80,.93) 0 40%,rgba(10,51,80,.1) 64%)!important}#menu h1{font-size:30px!important}.op{gap:6px!important}.izq{gap:8px}.op button{height:38px!important}#teclas{display:none}.izq>p:first-of-type{display:none}#ruta .alt{display:none}#ruta .mapa{max-height:38cqh}#ruta{padding:8px 12px}#jugar{padding:8px 20px!important}}
+#menu h1{font-size:clamp(30px,3.3cqw,41px);white-space:nowrap;color:var(--sol);text-shadow:0 4px 0 #6d2412}
 #menu p{margin:0;max-width:34em;font-size:16px}
 .op{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .op span{width:4.6em}
@@ -76,20 +81,27 @@ h1,h2,.d{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:
 .op button[aria-pressed=true]{background:var(--cal);color:var(--tinta)}
 #jugar{background:var(--teja);font-size:26px;border-radius:14px;padding:12px 34px;box-shadow:0 5px 0 #862612}
 #jugar:disabled{opacity:.6}
-#ruta .tres svg{max-height:20vh}
-@media (max-width:699px){#ruta .tres svg{max-height:11vh}#jugar{position:sticky;bottom:0;z-index:1}}
-@media (max-height:430px) and (min-width:700px){#ruta .mapa{max-height:34vh}#ruta .tres svg{max-height:24vh}#ruta{padding:8px 14px!important;gap:2px!important}#ruta h2{font-size:20px}#ruta .alt,#ruta p,#ruta small:not(:first-child){display:none!important}#jugar{padding:9px 20px;font-size:23px}.der{gap:8px!important}}
+#ruta .tres svg{max-height:20cqh}
+@container juego (max-width:559px){#ruta .tres svg{max-height:11cqh}#jugar{position:sticky;bottom:0;z-index:1}}
+@container juego (max-height:430px) and (min-width:560px){#ruta .mapa{max-height:34cqh}#ruta .tres svg{max-height:24cqh}#ruta{padding:8px 14px!important;gap:2px!important}#ruta h2{font-size:20px}#ruta .alt,#ruta p,#ruta small:not(:first-child){display:none!important}#jugar{padding:9px 20px;font-size:23px}.der{gap:8px!important}}
+@container juego (max-height:430px) and (min-width:560px) and (max-width:780px){#menu>div{grid-template-columns:minmax(0,1fr) minmax(200px,236px);gap:14px}.op span{width:3.9em}.op button{padding:0 11px;min-width:40px;font-size:15px}#ponl{font-size:17px;padding:10px 8px}}
 #teclas{font-size:14px;opacity:.95}
 #online{position:absolute;inset:0;z-index:4;display:grid;place-items:safe center;overflow:auto;background:rgba(10,51,80,.72);padding:calc(8px + var(--st)) calc(8px + var(--sr)) calc(8px + var(--sb)) calc(8px + var(--sl));touch-action:pan-y}#online[hidden]{display:none}
-#online>div{background:var(--cal);color:var(--tinta);border-radius:18px;padding:clamp(12px,3vh,24px) clamp(16px,3vw,28px);width:min(420px,100%);box-shadow:0 7px 0 rgba(8,30,46,.6)}#oini,#osala{display:grid;gap:10px}#oini[hidden],#osala[hidden]{display:none}
+#online>div{background:var(--cal);color:var(--tinta);border-radius:18px;padding:clamp(12px,3cqh,24px) clamp(16px,3cqw,28px);width:min(420px,100%);box-shadow:0 7px 0 rgba(8,30,46,.6)}#oini,#osala{display:grid;gap:10px}#oini[hidden],#osala[hidden]{display:none}
 #online h2{font-size:26px;margin:0}#online h2 b{letter-spacing:.12em;color:#b8321a}#online label{display:grid;gap:4px;font-size:15px}#online input{font:inherit;font-size:18px;height:46px;padding:0 12px;border:2px solid #9fb4c2;border-radius:10px;background:#fff;color:var(--tinta);width:100%;user-select:text;-webkit-user-select:text}#ocod{letter-spacing:.2em;text-transform:uppercase}
 #online button{min-height:48px;border-radius:12px;background:#d9e4ea;color:var(--tinta);font-size:18px}#online button.r{background:var(--teja);color:#fff}#online button:disabled{opacity:.6}#oatras{width:100%;margin-top:10px;background:none!important;font-size:16px!important}#online p{margin:0;font-size:15px}#online p:empty{display:none}#oenl{word-break:break-all;user-select:text;-webkit-user-select:text}
 #ojug{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}#ojug li{display:flex;gap:8px;align-items:center;min-width:0}#ojug i{flex:none;width:1.1em;height:1.1em;border-radius:5px;background:var(--c)}#ojug span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ponl{background:var(--cal);color:var(--tinta);font-size:19px;border-radius:14px;padding:10px 20px}
+@container juego (max-height:430px) and (min-width:560px){#online>div{width:min(660px,100%);padding:12px 20px}#online h2{font-size:23px}
+#oini{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:end;gap:10px 14px}#oini h2,#oini p{grid-column:1/-1}#oini button{height:46px;min-height:46px}
+#osala{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto auto auto 1fr;gap:8px 22px;align-items:start}#osala h2,#oenl,#ocompartir,#oconf{grid-column:1}#ojug{grid-column:2;grid-row:1/4}#oespera,#ojugar{grid-column:2;grid-row:4;align-self:end}#oatras{margin-top:4px;min-height:44px!important}}
+#teclado{position:absolute;inset:0;z-index:6;display:grid;align-content:center;justify-items:center;gap:8px;background:var(--noche);padding:calc(6px + var(--st)) calc(8px + var(--sr)) calc(6px + var(--sb)) calc(8px + var(--sl))}
+#tcampo{width:min(420px,100%);height:44px;display:grid;place-items:center;background:#fff;color:var(--tinta);border-radius:10px;font-size:21px;white-space:pre}#tcampo:empty::before{content:attr(data-vacio);opacity:.55;font-size:17px}
+#tfilas{width:min(720px,100%);display:grid;gap:6px}#tfilas div{display:flex;gap:5px;justify-content:center}#tfilas button{flex:1 1 0;max-width:68px;height:clamp(38px,12cqh,48px);border-radius:8px;background:rgba(120,160,185,.42);font-size:19px;padding:0}#tfilas button.a{max-width:none;flex-grow:2}#tfilas button.listo{background:var(--teja)}#tfilas button:active{background:var(--sol);color:var(--tinta)}
 #fin{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,51,80,.55);padding:8px}
-#fin>div{background:var(--cal);color:var(--tinta);border-radius:18px;padding:clamp(10px,3vh,24px) clamp(14px,3vw,30px);width:min(440px,100%);box-shadow:0 7px 0 rgba(8,30,46,.6)}
-#fin h2{font-size:clamp(20px,5.5vh,34px);margin-bottom:.3em}
-#fin li{display:grid;grid-template-columns:1.4em 1fr auto 3em;gap:10px;align-items:center;padding:clamp(1px,.7vh,6px) 0;font-size:clamp(14px,3.6vh,18px)}
+#fin>div{background:var(--cal);color:var(--tinta);border-radius:18px;padding:clamp(10px,3cqh,24px) clamp(14px,3cqw,30px);width:min(440px,100%);box-shadow:0 7px 0 rgba(8,30,46,.6)}
+#fin h2{font-size:clamp(20px,5.5cqh,34px);margin-bottom:.3em}
+#fin li{display:grid;grid-template-columns:1.4em 1fr auto 3em;gap:10px;align-items:center;padding:clamp(1px,.7cqh,6px) 0;font-size:clamp(14px,3.6cqh,18px)}
 #fin ol{list-style:none;margin:0;padding:0}
 #fin i{width:1.2em;height:1.2em;border-radius:5px;background:var(--c)}
 #fin b{text-align:right;font-variant-numeric:tabular-nums}
@@ -103,15 +115,15 @@ h1,h2,.d{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:
 #act{left:calc(210px + var(--sl));bottom:calc(20px + var(--sb));width:86px;height:86px;border-radius:50%;padding:13px!important}
 #act.lleno{background:var(--sol)!important}
 #act svg{width:100%;height:100%}
-@media (max-aspect-ratio:1/1){#dir{width:160px;bottom:40px}#gas{bottom:40px}#act{left:calc(184px + var(--sl));bottom:54px;width:70px;height:70px}
+@container juego (max-aspect-ratio:1/1){#dir{width:160px;bottom:40px}#gas{bottom:40px}#act{left:calc(184px + var(--sl));bottom:54px;width:70px;height:70px}
 #marcador{top:auto;bottom:8px}#calle{top:auto;bottom:48px}#mini{top:calc(var(--st) + 8px)}#saltar{bottom:18cqh}}
 </style>
 <style>
 #intro{position:absolute;inset:0;touch-action:none;cursor:pointer}
 #intro>div{position:absolute;inset:var(--st) var(--sr) var(--sb) var(--sl)}
-#intro p{position:absolute;left:4%;bottom:7%;margin:0;background:#fff;color:#17457e;border:4px solid #17457e;outline:3px solid #fff;border-radius:7px;padding:.25em .7em;font-size:clamp(18px,3.2vw,40px);line-height:1.1}
-#intro span{position:absolute;left:4%;top:6%;font-size:clamp(14px,2vw,22px);text-shadow:0 2px 4px rgba(10,40,60,.8)}
-#intro small{position:absolute;right:4%;top:6%;font-size:clamp(12px,1.5vw,16px);text-shadow:0 2px 4px rgba(10,40,60,.8)}
+#intro p{position:absolute;left:4%;bottom:7%;margin:0;background:#fff;color:#17457e;border:4px solid #17457e;outline:3px solid #fff;border-radius:7px;padding:.25em .7em;font-size:clamp(18px,3.2cqw,40px);line-height:1.1}
+#intro span{position:absolute;left:4%;top:6%;font-size:clamp(14px,2cqw,22px);text-shadow:0 2px 4px rgba(10,40,60,.8)}
+#intro small{position:absolute;right:4%;top:6%;font-size:clamp(12px,1.5cqw,16px);text-shadow:0 2px 4px rgba(10,40,60,.8)}
 </style>
 <section id="intro" hidden><div><span id="icir"></span><small>Toca o pulsa una tecla para saltar</small><p id="inom" class="d"></p></div></section>
 <section id="tactil" hidden aria-label="Controles táctiles">
@@ -143,6 +155,8 @@ h1,h2,.d{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:
  <div id="osala" hidden><h2>Sala <b id="ocodigo"></b></h2><p id="oenl"></p><button id="ocompartir" class="d">Compartir enlace</button><ol id="ojug"></ol><p id="oconf"></p><p id="oespera"></p><button id="ojugar" class="d r">Empezar</button></div>
  <button id="oatras">Volver</button></div></section>
 <section id="fin" hidden><div><h2 id="ftit"></h2><ol id="flis"></ol><button id="otra" class="d">Siguiente ronda</button></div></section>
+<section id="teclado" hidden aria-label="Teclado"><div id="tcampo" aria-live="polite"></div><div id="tfilas"></div></section>
+</div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 <script type="module">
@@ -177,6 +191,19 @@ document.querySelectorAll('.op').forEach(d => {
   });
 });
 const tactil = matchMedia('(pointer:coarse)').matches;
+// Siempre apaisado: iPhone no deja bloquear el giro desde una web, así que en vertical se gira el juego entero
+let girado = false;
+function girar() { girado = tactil && innerHeight > innerWidth; const h = document.documentElement; h.classList.toggle('girado', girado); h.style.setProperty('--gw', innerHeight + 'px'); h.style.setProperty('--gh', innerWidth + 'px'); for (const id of ['onom', 'ocod']) { $(id).readOnly = girado; $(id).inputMode = girado ? 'none' : 'text'; } if (!girado) $('teclado').hidden = true; }
+girar(); addEventListener('resize', girar);
+const caja = e => { const q = e.getBoundingClientRect(); return girado ? { left: q.top, top: innerWidth - q.right, width: q.height, height: q.width } : q; }, dedo = e => girado ? { x: e.clientY, y: innerWidth - e.clientX } : { x: e.clientX, y: e.clientY };
+// Teclado propio en apaisado: el del móvil saldría en vertical
+{ let campo = null; const FILAS = ['QWERTYUIOP', 'ASDFGHJKLÑ', 'ZXCVBNM', 'ÀÈÉÍÒÓÚÇ'];
+  const pinta = () => { $('tcampo').textContent = campo.value; }, cierra = () => { $('teclado').hidden = true; campo = null; };
+  const tecla1 = (t, f, c) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'd ' + (c || ''); b.innerHTML = t; b.onclick = () => { f(); if (campo) pinta(); }; return b; };
+  const pon = l => { if (campo.value.length >= campo.maxLength) return; const v = campo.value; campo.value = v + (campo.id === 'ocod' || !v || v.endsWith(' ') ? l : l.toLowerCase()); if (campo.id === 'ocod' && campo.value.length === 5) cierra(); };
+  const abre = c => { if (!girado) return; campo = c; c.blur(); $('tcampo').dataset.vacio = c.id === 'ocod' ? 'Código de la sala' : 'Tu nombre'; $('tfilas').replaceChildren(...FILAS.slice(0, c.id === 'ocod' ? 3 : 4).map((f, i) => { const d = document.createElement('div'); d.append(...[...f].filter(l => c.id !== 'ocod' || l !== 'Ñ').map(l => tecla1(l, () => pon(l)))); if (i === 2) d.append(tecla1('Borrar', () => { campo.value = campo.value.slice(0, -1); }, 'a')); return d; }));
+    const d = document.createElement('div'); if (c.id !== 'ocod') d.append(tecla1('Espacio', () => { if (campo.value && !campo.value.endsWith(' ')) pon(' '); }, 'a')); d.append(tecla1('Listo', cierra, 'a listo')); $('tfilas').append(d); pinta(); $('teclado').hidden = false; };
+  for (const id of ['onom', 'ocod']) $(id).addEventListener('click', () => abre($(id))); }
 $('teclas').textContent = tactil
   ? 'Izquierda: girar y, al lado, el poder. Derecha: gas. Puedes deslizar el pulgar de las flechas al poder sin levantarlo.'
   : 'Flechas o WASD para acelerar, frenar y girar. Espacio para usar el poder.';
@@ -215,7 +242,7 @@ $('act').addEventListener('pointerdown', e => { e.preventDefault(); accion = tru
 { // Se puede deslizar el pulgar de un lado al otro sin levantarlo
   const d = $('dir'), [i, r] = d.children; let id = null;
   let listo = true; // y seguir deslizando hasta el botón del poder para usarlo sin levantar el dedo
-  const mv = e => { if (e.pointerId !== id) return; const q = d.getBoundingClientRect(), a = $('act').getBoundingClientRect(), enA = e.clientX > a.left - 4 && e.clientY > a.top - 14; if (enA && listo) { accion = true; listo = false; } if (!enA) listo = true; toque.giro = e.clientX < q.left + q.width / 2 ? -1 : 1; i.classList.toggle('on', toque.giro < 0); r.classList.toggle('on', toque.giro > 0); };
+  const mv = e => { if (e.pointerId !== id) return; const q = caja(d), a = caja($('act')), p = dedo(e), enA = p.x > a.left - 4 && p.y > a.top - 14; if (enA && listo) { accion = true; listo = false; } if (!enA) listo = true; toque.giro = p.x < q.left + q.width / 2 ? -1 : 1; i.classList.toggle('on', toque.giro < 0); r.classList.toggle('on', toque.giro > 0); };
   const up = e => { if (e.pointerId !== id) return; id = null; toque.giro = 0; i.classList.remove('on'); r.classList.remove('on'); };
   d.addEventListener('pointerdown', e => { e.preventDefault(); id = e.pointerId; listo = true; d.setPointerCapture(id); mv(e); });
   d.addEventListener('pointermove', mv); d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up);
@@ -462,7 +489,7 @@ function coche(color) { // coche de juguete, mira hacia +x
 // ---------- Tamaño: siempre 16:9 para que todos vean lo mismo ----------
 let SW = 1, SH = 1, ZW = 1, ZH = 1, FOVR = 40;
 function medir() { // la imagen llena la pantalla; dentro, la zona de juego es igual para todos
-  const w = innerWidth, h = innerHeight, vert = h > w, m = $('marco'), A = M.CAM.ASPECTO;
+  girar(); const w = girado ? innerHeight : innerWidth, h = girado ? innerWidth : innerHeight, vert = h > w, m = $('marco'), A = M.CAM.ASPECTO;
   SW = w; SH = vert ? Math.min(h, w / .95) : h; m.style.height = SH + 'px'; m.style.top = vert ? Math.max(0, h * .1) + 'px' : '0';
   ZW = Math.min(SW, SH * A); ZH = ZW / A; $('zona').style.width = ZW + 'px'; $('zona').style.height = ZH + 'px';
   FOVR = 2 * Math.atan(Math.tan(M.CAM.FOV * Math.PI / 360) * SH / ZH) * 180 / Math.PI; cam.aspect = SW / SH; if (intro || !g) camaraIntro(true); else { cam.fov = FOVR; cam.updateProjectionMatrix(); }
@@ -483,7 +510,7 @@ function empezar(jug, c) { // c: ajustes que manda el anfitrión
   panel = false; acum = 0; soltar(); accion = false; cuentaPrev = 9; document.activeElement?.blur(); marcador(); vistos = {}; danos = []; humo.limpiar(); marcas.count = marcas.i = 0; finT = 0; if (!c) empezarIntro();
 }
 $('salir').onclick = () => { if (sala) { sala.cerrar(); sala = null; } YO = 0; pendiente = null; son3?.parar(); acabarIntro(); g = null; panel = false; $('menu').hidden = false; $('hud').hidden = $('tactil').hidden = $('fin').hidden = true; $('zona').hidden = true; $('alerta').style.opacity = 0; camaraIntro(true); verCircuito(); };
-$('llena').onclick = () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => { $('llena').hidden = true; }); $('llena').blur(); };
+$('llena').onclick = () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().then(() => tactil && screen.orientation?.lock?.('landscape').catch(() => {}))).catch(() => { $('llena').hidden = true; }); $('llena').blur(); };
 $('otra').onclick = siguiente;
 function siguiente() { if (invitado()) return; if (g.campeon !== null) return sala ? empezarOnline() : empezar(); const mismo = g.pista.id; M.nuevaRonda(g); limpiarRonda(); if (g.pista.id !== mismo) empezarIntro(); }
 $('saltar').onclick = () => { let i = 0; while (g.fase === 'carrera' && i++ < 9000) M.paso(g); g.eventos = [{ tipo: 'gana', c: g.ganador }]; marcador(); };
@@ -661,7 +688,7 @@ function entrarSala(codigo, anfitrion) {
 }
 function pintarSala(l, c) {
   if (!sala) return; const yo = l.find(j => j.id === sala.id); if (yo) YO = yo.slot; const n = Math.max(op.n, ...l.map(j => j.slot + 1));
-  $('ojug').innerHTML = Array.from({ length: sala.anfitrion ? n : Math.max(l.length, 1) }, (_, i) => sala.anfitrion ? l.find(j => j.slot === i) : l[i]).map((j, i) => `<li style="--c:${COLOR[j ? j.slot : i]}"><i></i><span>${j ? LETRAS(j.nombre) + (j.id === sala.id ? ' (tú)' : '') : sala.anfitrion ? 'Bot, o quien entre' : 'Buscando…'}</span></li>`).join('');
+  $('ojug').innerHTML = Array.from({ length: sala.anfitrion ? n : Math.max(l.length, 1) }, (_, i) => sala.anfitrion ? l.find(j => j.slot === i) : l[i]).map((j, i) => `<li style="--c:${COLOR[j ? j.slot : i]}"><i></i><span>${j ? LETRAS(j.nombre) + (j.id === sala.id ? ' (tú)' : '') : sala.anfitrion ? 'Libre (bot)' : 'Buscando…'}</span></li>`).join('');
   if (sala.anfitrion) { const T = k => VAL[k].map(v => Array.isArray(v) ? v : [v, v]).find(v => v[0] === op[k])[1]; $('oconf').textContent = `Circuito: ${T('cir')}. Bots: ${String(T('nivel')).toLowerCase()}. Rondas: ${op.rondas}.`; $('ojugar').disabled = $('jugar').disabled; $('ojugar').textContent = l.length > 1 ? 'Empezar' : 'Empezar con bots'; }
   else if (yo) { $('oespera').textContent = g ? '' : 'Dentro. Espera a que empiece la carrera.'; if (c && c.id) { cfg = c; if (g) g.coches.forEach((q, i) => { q.nombre = l.find(j => j.slot === i)?.nombre || c.nombres[i] || q.nombre; }); } }
 }
